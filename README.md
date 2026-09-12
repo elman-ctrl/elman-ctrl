@@ -1,51 +1,80 @@
 <div align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,50:161B22,100:1F6FEB&height=240&section=header&text=Elman%20Fotouhi&fontSize=52&fontColor=ffffff&fontAlignY=38&desc=code%20%C2%B7%20curiosity%20%C2%B7%20craft&descAlignY=58&descSize=18&animation=twinkling" alt="Elman Fotouhi" />
+</div>
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=26&pause=1200&color=58A6FF&center=true&vCenter=true&width=640&lines=Hi%2C+I'm+Elman+Fotouhi;Welcome+to+my+GitHub" alt="Typing intro" />
-
-**Developer · Builder · Lifelong learner**
-
-I share the projects, experiments, and things I am building here.
+<div align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&duration=3500&pause=800&color=79C0FF&center=true&vCenter=true&repeat=true&width=680&lines=I+turn+ideas+into+working+software.;Clean.+Useful.+A+little+better+than+yesterday.;Glad+you+found+your+way+here." alt="Typing subtitle" />
+</div>
 
 <br />
 
-<a href="https://www.linkedin.com/in/elman-fotouhi/">
-  <img src="https://img.shields.io/badge/LinkedIn-Elman%20Fotouhi-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
-</a>
+<div align="center">
 
-<img src="https://komarev.com/ghpvc/?username=YOUR_GITHUB_USERNAME&label=Profile%20views&color=58A6FF&style=for-the-badge" alt="Profile views" />
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Say+hello-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/elman-fotouhi/)
+![Profile views](https://komarev.com/ghpvc/?username=YOUR_GITHUB_USERNAME&label=Profile+views&color=1F6FEB&style=for-the-badge)
 
 </div>
 
 ---
 
-### About me
+### Who I am
 
-I like turning ideas into working software — clean, useful, and a little better than yesterday.
+I'm Elman. I like taking a messy idea, shaping it into something that actually runs, and then making it cleaner than it needs to be.
 
-- 🔭 Building and sharing projects on GitHub
-- 🌱 Always learning and improving my craft
-- 💬 Happy to talk about software, systems, and new ideas
-- 📫 Best way to reach me: [LinkedIn](https://www.linkedin.com/in/elman-fotouhi/)
+This profile is my public workshop — projects, experiments, and the trail of commits that got them there.
+
+<blockquote>
+  <p><em>“The details that nobody notices are usually the ones that make software feel finished.”</em></p>
+</blockquote>
 
 ---
 
-### GitHub
+### What I care about
 
 <div align="center">
 
-<img src="https://github-readme-stats.vercel.app/api?username=YOUR_GITHUB_USERNAME&show_icons=true&theme=github_dark&hide_border=true&bg_color=0D1117&title_color=58A6FF&icon_color=58A6FF&text_color=C9D1D9" alt="GitHub stats" height="165" />
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=YOUR_GITHUB_USERNAME&layout=compact&theme=github_dark&hide_border=true&bg_color=0D1117&title_color=58A6FF&text_color=C9D1D9" alt="Top languages" height="165" />
+![Software](https://img.shields.io/badge/Software-0D1117?style=for-the-badge)
+![Systems](https://img.shields.io/badge/Systems-0D1117?style=for-the-badge)
+![Clean_code](https://img.shields.io/badge/Clean_code-0D1117?style=for-the-badge)
+![Open_source](https://img.shields.io/badge/Open_source-0D1117?style=for-the-badge)
+![Learning_in_public](https://img.shields.io/badge/Learning_in_public-0D1117?style=for-the-badge)
 
-<img src="https://github-readme-streak-stats.herokuapp.com/?user=YOUR_GITHUB_USERNAME&theme=github-dark-blue&hide_border=true&background=0D1117&ring=58A6FF&fire=58A6FF&currStreakLabel=58A6FF" alt="GitHub streak" />
+</div>
 
+<table>
+  <tr>
+    <td width="50%" valign="top">
+
+**Building**
+
+I enjoy the whole path: the first sketch, the stubborn bug, the moment it finally clicks.
+
+    </td>
+    <td width="50%" valign="top">
+
+**Connecting**
+
+If you want to talk software, systems, or a project idea — [find me on LinkedIn](https://www.linkedin.com/in/elman-fotouhi/).
+
+    </td>
+  </tr>
+</table>
+
+---
+
+### Activity
+
+<div align="center">
+  <img src="https://github-readme-stats.vercel.app/api?username=YOUR_GITHUB_USERNAME&show_icons=true&theme=transparent&hide_border=true&bg_color=00000000&title_color=79C0FF&icon_color=1F6FEB&text_color=C9D1D9&ring_color=1F6FEB" height="168" alt="GitHub stats" />
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=YOUR_GITHUB_USERNAME&layout=compact&theme=transparent&hide_border=true&bg_color=00000000&title_color=79C0FF&text_color=C9D1D9" height="168" alt="Top languages" />
+</div>
+
+<div align="center">
+  <img src="https://streak-stats.demolab.com/?user=YOUR_GITHUB_USERNAME&theme=transparent&hide_border=true&background=00000000&ring=1F6FEB&fire=79C0FF&currStreakLabel=79C0FF&sideLabels=8B949E&dates=8B949E&currStreakNum=C9D1D9&sideNums=C9D1D9" alt="GitHub streak" />
 </div>
 
 ---
 
 <div align="center">
-
-Thanks for stopping by. Let’s connect and build something good.
-
-[linkedin.com/in/elman-fotouhi](https://www.linkedin.com/in/elman-fotouhi/)
-
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:1F6FEB,50:161B22,100:0D1117&height=140&section=footer&text=thanks%20for%20stopping%20by&fontSize=18&fontColor=8B949E&fontAlignY=75" alt="Footer" />
 </div>
