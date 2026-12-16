@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Veyra — Meridian 38</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#22251e;background:#f8f6ef;font:15px Arial,sans-serif}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:76px;padding:0 5vw;border-bottom:1px solid #dedad1}
+b{font:26px Georgia;letter-spacing:7px}
+button,summary{font:inherit;background:none;color:inherit;border:none;cursor:pointer;padding:10px}
+button:hover{opacity:.78}
+main{display:grid;grid-template-columns:55% 45%;min-height:calc(100svh - 76px)}
+section{position:relative;overflow:hidden;background:radial-gradient(ellipse at 25% 25%,#4b655b,#1a332c 55%,#091812);color:#fff8e6;display:grid;place-items:center;min-height:670px}
+small,nav{font:11px Arial;letter-spacing:2px;text-transform:uppercase}
+section>small{position:absolute;top:30px;left:32px}
+nav{position:absolute;bottom:22px;display:flex;align-items:center;gap:20px}
+nav button{border-radius:50%;border:1px solid #ffffff69;font-size:17px;width:42px;height:42px}
+#stage{width:100%;height:100%;top:-1.5%;position:absolute;display:grid;place-items:center;perspective:1200px;cursor:grab;touch-action:pan-y}
+#watch{width:min(31vw,39vh,450px);aspect-ratio:1;position:relative;transform-style:preserve-3d;font-size:min(3.1vw,3.9vh,45px);pointer-events:none;--gold:linear-gradient(95deg,#7e532e,#fce0ad 10%,#a5784c 24%,#fff1c0 47%,#865636 79%,#ffd998 92%,#815630);--ring:conic-gradient(#925929,#ffe2ad,#fff7dc,#a76d38,#ffe4b1,#764724,#fff1cb,#bf8e59,#925929)}
+#watch *{position:absolute}
+.band{width:49%;left:25.5%;height:183%;top:-41.5%;border-radius:14%;background:repeating-linear-gradient(7deg,#0002 0 1px,transparent 1px 4px),linear-gradient(90deg,#0009,transparent 6%,#fff1 15%,transparent 65%,#0006 96%,#fff2),var(--strap);box-shadow:inset 0 0 9px black,16px 25px 40px #0007}
+.band:after{content:"";position:absolute;inset:1% 4%;border:1px dashed #dcb98b91;border-radius:14%}
+.lug{background:var(--gold);width:9%;height:119%;top:-9.5%;border-radius:25%;box-shadow:0 2px 5px #0008}
+.crown{top:45%;right:-5%;width:9%;height:10%;border-radius:20%;background:repeating-linear-gradient(#0006 0 1px,transparent 1px 3px),linear-gradient(#845328,#ffeec4,#8e552e)}
+.case{inset:0;border-radius:50%;background:var(--gold)}
+.face{inset:0;border-radius:50%;background:var(--ring);box-shadow:inset 0 0 0 2px #ffebc9,inset 0 0 0 5px #60370a66;transform:translateZ(.74em)}
+.dial{inset:5%;border-radius:50%;background:radial-gradient(transparent 50%,#0007),repeating-conic-gradient(#fff1 0deg .12deg,transparent .15deg .7deg),conic-gradient(#0005,#fff2,#0007,#fff2,#0005),var(--dial);box-shadow:0 0 0 3px #5e441f,inset 0 0 14px #000;color:#ffdfa4}
+.tick{left:49.8%;top:3%;width:.4%;height:2%;background:#ffe6bd;transform-origin:50% 2350%}
+.hour{width:1.65%;left:49.175%;height:9.4%;transform-origin:50% 500%;background:var(--gold);box-shadow:1px 1px 2px #000}
+.brand,.type{width:100%;text-align:center;top:24%;font:.41em Georgia;letter-spacing:.19em}
+.type{top:69%;font:.21em Arial;letter-spacing:.26em}
+.hand{bottom:50%;left:48.7%;width:2.6%;height:32%;background:var(--gold);transform-origin:50% bottom;transform:rotate(-55deg);box-shadow:1px 3px 4px #0008;border-radius:50% 50% 0 0}
+.minute{height:42%;transform:rotate(60deg)}
+.seconds{width:.42%;left:49.79%;height:45%;transform:rotate(165deg);background:#ffe4b3}
+.pin{inset:47.5%;background:var(--ring);border-radius:50%}
+article{width:min(74%,460px);margin:auto;padding:52px 0}
+article small{color:#87623c}
+h1,h2{font:normal clamp(42px,4.7vw,84px) Georgia;letter-spacing:-.05em;margin:16px 0}
+h2{font-size:35px}
+p{line-height:1.65;color:#585b52}
+#price{font:24px Georgia}
+hr{border:0;border-top:1px solid #d8d6cc;margin:26px 0}
+.options{display:flex;gap:13px;margin:15px 0 26px}
+#dials button{width:35px;height:35px;border-radius:50%;border:3px solid #f8f6ef}
+[aria-pressed=true]{outline:1px solid currentColor}
+#straps button{flex:1;padding:14px 5px;border:1px solid #d6d1c8}
+.primary{background:#18372d;color:white;padding:19px;width:100%;margin-bottom:16px}
+details{border-bottom:1px solid #dad6cc}
+summary{padding:16px 0}
+dialog{width:min(92vw,470px);background:#f8f6ef;border:0;padding:25px}
+dialog::backdrop{background:#091b15aa}
+@media(max-width:800px){main{display:block}section{min-height:0;height:max(54svh,340px)}#watch{width:min(54vw,24svh);font-size:min(5.4vw,2.4svh)}article{width:86%;padding:32px 0}header{height:60px}header small{display:none}nav{bottom:6px;font-size:9px}section>small{top:15px;left:15px;font-size:9px}}
+</style>
+<header><b>VEYRA</b><small>Mechanical timepieces</small><button id="bag">Bag (0)</button></header>
+<main>
+<section>
+<small>01 &nbsp; / &nbsp; Meridian</small>
+<div id="stage" tabindex="0" role="group" aria-label="Watch preview. Use arrow keys to rotate, Home to reset.">
+<div id="watch">
+<div class="band"></div><div class="lug" style="left:17%"></div><div class="lug" style="right:17%"></div><div class="crown"></div>
+<div class="face"><div class="dial">
+<div class="brand">VEYRA</div><div class="type">AUTOMATIC</div>
+<div class="hand"></div><div class="hand minute"></div><div class="hand seconds"></div><div class="pin"></div>
+</div></div></div></div>
+<nav><button id="left" aria-label="Rotate left">←</button><button id="home" style="width:auto;border:none;font:inherit;border-radius:0">RESET VIEW</button><button id="right" aria-label="Rotate right">→</button></nav>
+</section>
+<article>
+<small>Collection N° 01 &nbsp; / &nbsp; Automatic</small>
+<h1>Meridian 38</h1>
+<div id="price" aria-live="polite"></div>
+<p>A slim gold-tone case frames a sunburst dial. Hand-finished markers catch the light as you turn your wrist.</p>
+<hr>
+<div>Dial &nbsp; — &nbsp; <span id="tone"></span></div>
+<div class="options" id="dials"></div>
+<div>Leather strap</div><div class="options" id="straps"></div>
+<button id="add" class="primary">Add to bag &nbsp; +</button>
+<details><summary>Specifications</summary><p>38 mm gold-tone stainless steel case · Sapphire crystal · 42-hour power reserve · 5 ATM · 20 mm strap</p></details>
+<details><summary>Delivery & returns</summary><p>This is a portfolio storefront. Checkout is simulated and no products are shipped.</p></details>
+</article></main>
+<dialog aria-label="Shopping bag"><div class="row"><h2>Your bag</h2><button id="close">Close ×</button></div><div id="items"></div><p id="total"></p><button class="primary" id="checkout">Complete demo order</button></dialog>
+<script>
+const $=id=>document.getElementById(id)
+const watch=$('watch'),stage=$('stage'),modal=document.querySelector('dialog')
+for(let i=0;i<37;i++){
+ const layer=document.createElement('div')
+ layer.className='case'
+ layer.style.transform='translateZ('+i*.02+'em)'
+ watch.prepend(layer)
+}
+for(let i=0;i<60;i++){
+ const mark=document.createElement('i')
+ mark.className=i%5?'tick':'tick hour'
+ mark.style.transform='rotate('+i*6+'deg)'
+ document.querySelector('.dial').prepend(mark)
+}
+let yaw=-17,pitch=8,start
+function rotate(y,x=pitch){
+ yaw=Math.max(-72,Math.min(72,y))
+ pitch=Math.max(-45,Math.min(45,x))
+ watch.style.transform='rotateX('+pitch+'deg) rotateY('+yaw+'deg) rotateZ(17deg)'
+}
+rotate(yaw)
+stage.onpointerdown=e=>{
+ stage.setPointerCapture(e.pointerId)
+ start=[e.clientX,e.clientY,yaw,pitch]
+}
+stage.onpointermove=e=>{
+ if(start)rotate(start[2]+(e.clientX-start[0])*.45,start[3]-(e.clientY-start[1])*.25)
+}
+stage.onlostpointercapture=()=>start=null
+$('left').onclick=()=>rotate(yaw-20)
+$('right').onclick=()=>rotate(yaw+20)
+$('home').onclick=()=>rotate(-17,8)
+stage.onkeydown=e=>{
+ const id={ArrowLeft:'left',ArrowRight:'right',Home:'home'}[e.key]
+ if(id){e.preventDefault();$(id).click()}
+}
+const dials=['Juniper','Midnight','Graphite','Bordeaux'],colors=['#145849','#1e4168','#363436','#793140']
+const straps=['Onyx','Cognac','Mocha'],leathers=['#21201e','#a85c29','#4b291b']
+const money=n=>'$'+n.toLocaleString('en-US')
+const price=i=>1280+[0,80,50][i]
+let dial=0,strap=0,cart={}
+try{cart=JSON.parse(localStorage.getItem('veyra-v1'))||{}}catch{}
+function update(){
+ watch.style.setProperty('--dial',colors[dial])
+ watch.style.setProperty('--strap',leathers[strap])
+ $('tone').textContent=dials[dial]
+ $('price').textContent=money(price(strap))
+ for(const [group,index] of [['dials',dial],['straps',strap]]){
+  Array.from($(group).children).forEach((b,i)=>b.setAttribute('aria-pressed',i===index))
+ }
+}
+function button(parent,text,label,action){
+ const b=document.createElement('button')
+ b.textContent=text
+ b.setAttribute('aria-label',label)
+ b.onclick=action
+ parent.append(b)
+ return b
+}
+dials.forEach((name,i)=>button($('dials'),'',name,()=>{dial=i;update()}).style.background=colors[i])
+straps.forEach((name,i)=>button($('straps'),name,name,()=>{strap=i;update()}))
+function drawCart(){
+ const items=$('items')
+ items.replaceChildren()
+ let total=0,count=0
+ for(const [key,q] of Object.entries(cart)){
+  if(!/^[0-3][0-2]$/.test(key)||!Number.isSafeInteger(q)||q<1)continue
+  const [d,s]=key
+  const row=document.createElement('div')
+  row.className='row'
+  const name=dials[d]+' / '+straps[s]
+  row.append(name+' × '+q+' · '+money(price(s)*q))
+  button(row,'−','Decrease '+name,()=>change(key,-1))
+  button(row,'+','Increase '+name,()=>change(key,1))
+  items.append(row)
+  count+=q
+  total+=q*price(s)
+ }
+ $('bag').textContent='Bag ('+count+')'
+ $('total').textContent=count?'Subtotal  '+money(total):'Your bag is empty.'
+ $('checkout').hidden=!count
+ try{localStorage.setItem('veyra-v1',JSON.stringify(cart))}catch{}
+}
+function change(key,n){
+ cart[key]=(cart[key]||0)+n
+ if(!cart[key])delete cart[key]
+ drawCart()
+}
+$('add').onclick=()=>{change(''+dial+strap,1);modal.showModal()}
+$('bag').onclick=()=>{drawCart();modal.showModal()}
+$('close').onclick=()=>modal.close()
+$('checkout').onclick=()=>{
+ cart={}
+ drawCart()
+ $('total').textContent='Demo completed. No payment or order was submitted.'
+}
+update()
+drawCart()
+</script></html>
