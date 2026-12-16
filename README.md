@@ -15,3 +15,7 @@ No build step, external requests or account required. Edits stay in memory until
 ## Manual check
 
 Switch compositions, change a palette, edit both fields and export. Confirm that the PNG matches the preview at 1800 × 2400. Reset restores the original Sonic Form poster.
+
+## Automated checks
+
+Install Python dependencies with `python -m pip install playwright pillow`, then run `python -m playwright install chromium` and `python test.py`. The script uses system Chromium when available. It checks all 15 design combinations at four viewport widths, keyboard rotation, reset, and the dimensions and background of the downloaded PNG.

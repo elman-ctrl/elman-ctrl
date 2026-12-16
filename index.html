@@ -26,8 +26,8 @@ label{display:block;font-size:14px}
 input{width:100%;margin:8px 0 13px}
 input[type=text]{background:white;cursor:text}
 input[type=range]{height:6px}
-output{float:right;font:13px monospace}
-#colors button{padding:4px;display:flex;border-radius:50%;border:2px solid transparent;background:none}
+label span{float:right;font:13px monospace}
+#colors{gap:2px}#colors button{padding:4px;display:flex;border-radius:50%;border:2px solid transparent;background:none}
 #colors [aria-pressed=true]{border-color:#222}
 i{width:clamp(32px,3vw,50px);aspect-ratio:1;border-radius:50%}
 hr{border:none;border-top:1px solid #dddcd5;margin:20px 0}
@@ -47,8 +47,8 @@ footer{color:#55554c}
 <h2>02 / Palette</h2>
 <nav id="colors" aria-label="Palette"></nav>
 <hr>
-<label>Density <output id="count"></output><input id="density" type="range" min="5" max="38" value="19"></label>
-<label>Rotation <output id="angle"></output><input id="rotation" type="range" min="0" max="360" value="32"></label>
+<label>Density <span id="count"></span><input id="density" type="range" min="5" max="38" value="19"></label>
+<label>Rotation <span id="angle"></span><input id="rotation" type="range" min="0" max="360" value="32"></label>
 <h2>03 / Typography</h2>
 <label>Headline<input type="text" maxlength="24" id="headline" value="Sonic Form"></label>
 <label>Caption<input type="text" maxlength="50" id="caption" value="Experimental Sound Festival"></label>
@@ -81,8 +81,8 @@ function render(){
  select('patterns',pattern)
  const [,bg,accent,ink]=palettes[palette]
  const n=+$('density').value, degrees=+$('rotation').value
- $('count').value=n
- $('angle').value=degrees+'°'
+ $('count').textContent=n
+ $('angle').textContent=degrees+'°'
  ctx.fillStyle=bg
  ctx.fillRect(0,0,1800,2400)
  ctx.save()
