@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forma — Poster Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf9f5;color:#232320;font:15px Arial,sans-serif}
+header,footer,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{height:76px;border-bottom:1px solid #d6d5cf;padding:0 4vw}
+strong{font-size:30px;letter-spacing:-2px}
+strong:before{content:'✳︎';color:#f64c24;margin-right:8px}
+small,footer,h2{font:12px monospace;text-transform:uppercase;letter-spacing:1px}
+small{margin-left:18px}
+button,input{font:inherit;color:inherit;cursor:pointer;accent-color:#252522}
+button,input[type=text]{border:1px solid #d5d4cb;border-radius:9px;padding:12px;background:transparent}
+button:hover{border-color:#111}
+button[aria-pressed=true],#save{background:#21211f;color:white;border-color:#21211f}
+#save{padding:13px 21px}
+main{display:grid;grid-template-columns: minmax(330px,30%) 1fr;min-height:calc(100svh - 76px)}
+aside{padding:32px clamp(23px,3vw,60px)}
+h1{font-size:32px;letter-spacing:-1.4px;margin:0}
+h2{margin:25px 0 12px;color:#595952}
+nav button{flex:1;padding:12px 4px;font-size:14px}
+label{display:block;font-size:14px}
+input{width:100%;margin:8px 0 13px}
+input[type=text]{background:white;cursor:text}
+input[type=range]{height:6px}
+output{float:right;font:13px monospace}
+#colors button{padding:4px;display:flex;border-radius:50%;border:2px solid transparent;background:none}
+#colors [aria-pressed=true]{border-color:#222}
+i{width:clamp(32px,3vw,50px);aspect-ratio:1;border-radius:50%}
+hr{border:none;border-top:1px solid #dddcd5;margin:20px 0}
+section{background:radial-gradient(#cccac1 .8px,transparent 1px) 0 0/17px 17px,#eae9e3;display:grid;place-items:center;align-content:center;padding:32px 0;gap:24px}
+canvas{width:min(85%,49vh,680px);box-shadow:0 18px 30px #16160c29;display:block}
+footer{color:#55554c}
+#reset{border:none;text-decoration:underline}
+#shuffle{width:100%;background:white}
+@media(max-width:760px){main{display:flex;flex-direction:column-reverse}section{padding:12px 0;gap:8px;position:sticky;top:0;z-index:1}canvas{width:min(77%,29vh)}aside{padding:22px}small{display:none}header{height:64px}#save{padding:11px}strong{font-size:26px}}
+</style>
+<header><div><strong>Forma</strong><small>Poster studio</small></div><button id="save">↓ &nbsp; Export PNG</button></header>
+<main>
+<aside>
+<div class="row"><h1>Design</h1><button id="reset">Reset</button></div>
+<h2>01 / Composition</h2>
+<nav id="patterns" aria-label="Composition"><button>Orbit</button><button>Wave</button><button>Tiles</button></nav>
+<h2>02 / Palette</h2>
+<nav id="colors" aria-label="Palette"></nav>
+<hr>
+<label>Density <output id="count"></output><input id="density" type="range" min="5" max="38" value="19"></label>
+<label>Rotation <output id="angle"></output><input id="rotation" type="range" min="0" max="360" value="32"></label>
+<h2>03 / Typography</h2>
+<label>Headline<input type="text" maxlength="24" id="headline" value="Sonic Form"></label>
+<label>Caption<input type="text" maxlength="50" id="caption" value="Experimental Sound Festival"></label>
+<button id="shuffle">↝ &nbsp; Surprise me</button>
+</aside>
+<section><canvas width="1800" height="2400" aria-label="Poster preview"></canvas><footer>3 : 4 &nbsp; / &nbsp; 1800 × 2400 px</footer></section>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d')
+const palettes=[
+ ['Vermilion','#f6eedb','#fb4620','#191915'],
+ ['Cobalt','#192ae0','#ecff71','#fffde8'],
+ ['Orchid','#e0bbfa','#ee461a','#351354'],
+ ['Forest','#073e33','#b9f78e','#fff6d8'],
+ ['Ink','#18181b','#c7baff','#fff9e9']
+]
+let palette=0,pattern=0
+palettes.forEach(([name,bg,accent,ink])=>{
+ const button=document.createElement('button')
+ button.setAttribute('aria-label',name)
+ button.innerHTML='<i style="background:linear-gradient(120deg,'+bg+' 33%,'+accent+' 33% 66%,'+ink+' 66%)"></i>'
+ $('colors').append(button)
+})
+function select(group,index){
+ Array.from($(group).children).forEach((button,i)=>button.setAttribute('aria-pressed',i===index))
+}
+function render(){
+ select('colors',palette)
+ select('patterns',pattern)
+ const [,bg,accent,ink]=palettes[palette]
+ const n=+$('density').value, degrees=+$('rotation').value
+ $('count').value=n
+ $('angle').value=degrees+'°'
+ ctx.fillStyle=bg
+ ctx.fillRect(0,0,1800,2400)
+ ctx.save()
+ ctx.beginPath()
+ ctx.rect(88,230,1624,1520)
+ ctx.clip()
+ ctx.translate(900,990)
+ ctx.rotate(degrees*Math.PI/180)
+ if(pattern===0){
+  for(let i=0;i<n;i++){
+   ctx.rotate(Math.PI*2/n)
+   ctx.beginPath()
+   ctx.ellipse(410,0,405,146,-.57,0,Math.PI*2)
+   ctx.fillStyle=i<n*.68?accent:ink
+   ctx.fill()
+   ctx.strokeStyle=bg
+   ctx.lineWidth=7
+   ctx.stroke()
+  }
+ }else if(pattern===1){
+  for(let i=-n;i<=n;i++){
+   ctx.beginPath()
+   for(let x=-1200;x<=1200;x+=4){
+    ctx.lineTo(x,i*1400/n+225*Math.sin(x/220+i*2/n))
+   }
+   ctx.strokeStyle=i<0?ink:accent
+   ctx.lineWidth=950/n
+   ctx.stroke()
+  }
+ }else{
+  const size=5600/(n+8)
+  for(let i=-10;i<=10;i++)for(let j=-10;j<=10;j++){
+   ctx.beginPath()
+   const a=(i*i+j)*Math.PI/2
+   ctx.arc(i*size,j*size,size*.49,a,a+Math.PI)
+   ctx.fillStyle=(i+j)%2?ink:accent
+   ctx.fill()
+  }
+ }
+ ctx.restore()
+ ctx.fillStyle=ink
+ ctx.font='48px monospace'
+ ctx.fillText('FORMA    /    SERIES 0'+(pattern+1),88,138)
+ ctx.textAlign='right'
+ ctx.fillText(['ORBIT','WAVE','TILES'][pattern],1712,138)
+ ctx.textAlign='left'
+ ctx.fillRect(88,1820,1624,6)
+ ctx.font='bold 310px Arial'
+ ctx.fillText($('headline').value,72,2120,1630)
+ ctx.font='72px Arial'
+ ctx.fillText($('caption').value,90,2275,1610)
+}
+for(const group of ['patterns','colors']){
+ Array.from($(group).children).forEach((button,i)=>button.onclick=()=>{
+  if(group==='patterns')pattern=i
+  else palette=i
+  render()
+ })
+}
+document.querySelectorAll('input').forEach(input=>input.oninput=render)
+$('reset').onclick=()=>{
+ document.querySelectorAll('input').forEach(input=>input.value=input.defaultValue)
+ pattern=palette=0
+ render()
+}
+$('shuffle').onclick=()=>{
+ pattern=Math.floor(Math.random()*3)
+ palette=(palette+1+Math.floor(Math.random()*4))%5
+ $('rotation').value=Math.floor(Math.random()*360)
+ $('density').value=5+Math.floor(Math.random()*34)
+ render()
+}
+$('save').onclick=()=>canvas.toBlob(blob=>{
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(blob)
+ link.download='forma.png'
+ link.click()
+ setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+})
+render()
+</script>
+</html>
